@@ -80,6 +80,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 }
 .head{ text-align:center; padding-top:clamp(8px,3vh,28px); }
 .part{ font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--mute); margin:0 0 14px; }
+.portfolio-intro{ margin:12px 0 0; color:var(--mute); font-size:14px; }
 h1{ font-family:var(--display); font-weight:300; text-transform:uppercase; font-size:clamp(38px,5.4vw,74px); line-height:.98; letter-spacing:-.005em; margin:0; text-wrap:balance; }
 
 .shelf{
@@ -373,6 +374,8 @@ button.slot.is-front{ --sc:1.35; }
 .grid2{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 clamp(24px,4vw,48px); }
 .group{ margin:0 0 22px; }
 .group h4{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--mute); margin:0 0 8px; font-weight:500; }
+.method-list{ margin:0; padding-inline-start:1.2em; }
+.method-list li + li{ margin-top:4px; }
 .cfslot{ max-width:680px; margin:0 0 34px; }
 .cert-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
 .cert-card{ width:100%; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:7px; background:#fff; cursor:zoom-in; }
@@ -443,6 +446,7 @@ button.slot.is-front{ --sc:1.35; }
   <div class="head">
     <p class="part">Portfolio</p>
     <h1>The Personal<br>Library</h1>
+    <p class="portfolio-intro">Selected work in statistics, machine learning, and data visualization.</p>
   </div>
 
   <div class="shelf" id="shelf">
@@ -536,7 +540,7 @@ button.slot.is-front{ --sc:1.35; }
     </div>
   </div>
 
-  <p class="hint" id="hint">Hover a book to pull it out &middot; click to open</p>
+  <p class="hint" id="hint">Choose a book or use the navigation above.</p>
 </main>
 
 <section class="reader" id="reader" aria-label="Open book">
@@ -558,11 +562,12 @@ button.slot.is-front{ --sc:1.35; }
 <!-- ============ contents (sample text: replace with your own) ============ -->
 <template id="t-about">
   <p class="eyebrow">About me</p>
-  <h2>Hello, I'm Yixuan Wang.</h2>
+  <h2>Yixuan Wang</h2>
   <div class="two">
     <div>
-      <p>I am an undergraduate at the University of North Carolina at Chapel Hill pursuing B.S. degrees in Statistics and Economics, with an expected graduation date of December 2026. I hold a 4.0/4.0 GPA and have been named to the Dean's List for three consecutive years. My relevant coursework includes Stochastic Modeling, Probability, Optimization, Linear Algebra, Econometrics and Data Science.</p>
-      <p>I plan to pursue a master's degree in Data Science. My research interests include AI for social impact and multivariate methods, with a broader interest in developing quantitative approaches that can address real-world social problems.</p>
+      <p>I study statistics and economics at the University of North Carolina at Chapel Hill and expect to graduate in December 2026. My GPA is 4.0/4.0, and I have been on the Dean’s List for three consecutive years.</p>
+      <p>My coursework includes Stochastic Modeling, Probability, Optimization, Linear Algebra, Econometrics, Introduction to Programming (Python), and Data Science and Inference (R).</p>
+      <p>I plan to pursue a master’s degree in data science. I’m interested in multivariate methods and how AI can be used to study social problems.</p>
     </div>
     <aside>
       <dl>
@@ -586,9 +591,34 @@ button.slot.is-front{ --sc:1.35; }
     </div>
     <div>
       <h3>Demonstrated methods</h3>
-      <div class="group"><h4>Predictive modeling</h4><p>Temporal train/test splitting, feature engineering, cross-validation, regularization and model diagnostics.</p></div>
-      <div class="group"><h4>Unsupervised learning</h4><p>K-means clustering, principal component analysis and interpretable profile development.</p></div>
-      <div class="group"><h4>Robust analysis</h4><p>Sensitivity analysis, model comparison and interactive data visualization for communicating uncertainty.</p></div>
+      <div class="group">
+        <h4>Statistical modeling &amp; forecasting</h4>
+        <ul class="method-list">
+          <li>Exploratory analysis of variables</li>
+          <li>Linear regression</li>
+          <li>Lasso regression</li>
+          <li>Variable selection</li>
+          <li>Time-series forecasting</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h4>Machine learning &amp; deep learning</h4>
+        <ul class="method-list">
+          <li>Clustering</li>
+          <li>Dimensionality reduction</li>
+          <li>Transformer fine-tuning</li>
+          <li>Hyperparameter tuning</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h4>Model evaluation &amp; robustness</h4>
+        <ul class="method-list">
+          <li>Cross-validation</li>
+          <li>Error analysis</li>
+          <li>Sensitivity analysis</li>
+          <li>Model stability assessment</li>
+        </ul>
+      </div>
     </div>
   </div>
 </template>
@@ -624,10 +654,10 @@ button.slot.is-front{ --sc:1.35; }
 
     { kind:'hate-crimes', name:'NYC Hate Crime Forecasting', c:'#b7d1e6', tx:'40%', tag:'2025 · Predictive modeling & temporal analysis', sub:'Predicting and understanding reported hate-crime patterns in New York City' },
 
-    { kind:'stress-models', name:'What Do Stress Models Miss?', c:'#d7c5b8', tx:'8%', tag:'2026 · NLP, model evaluation & structured error analysis', sub:'Validating Recurring Failure Patterns Across Pre-trained Language Models' }
+    { kind:'stress-models', name:'What Do Stress Models Miss?', c:'#d7c5b8', tx:'8%', tag:'2026 · STOR 566 group project', sub:'A comparative error analysis of stress detection on Dreaddit' }
   ];
 
-  var DEFAULT_HINT = 'Hover a book to pull it out · click to open';
+  var DEFAULT_HINT = 'Choose a book or use the navigation above.';
   var shelf = document.getElementById('shelf');
   var hint = document.getElementById('hint');
   var reader = document.getElementById('reader');
@@ -730,14 +760,14 @@ button.slot.is-front{ --sc:1.35; }
       '<div class="tabs" role="tablist">' +
         '<button role="tab" aria-selected="true" data-tab="motivation">Motivation</button>' +
         '<button role="tab" aria-selected="false" data-tab="viz">Visualization</button>' +
-        '<button role="tab" aria-selected="false" data-tab="code">Partial Code</button>' +
+        '<button role="tab" aria-selected="false" data-tab="code">Code Excerpts</button>' +
         '<button role="tab" aria-selected="false" data-tab="output">Interactive map</button>' +
       '</div>' +
       '<div data-panel="motivation">' +
-        '<p class="lead">A single composite score is useful for summarizing complex conditions, but that compression inevitably removes the fine-grained differences between communities. Once policymakers prioritize one domain over another, the ranking is no longer neutral: the chosen weights can amplify some needs and obscure others, so I used sensitivity analysis and K-means archetypes to preserve those patterns and support more targeted policy design.</p>' +
+        '<p class="lead">A single score makes school communities easier to compare, but it can hide differences in the kinds of stress they face. The ranking also depends on how much weight each of the five domains receives.</p>' +
         '<div class="odis-question-grid">' +
           '<p class="odis-question">How much do school-community rankings change when policymakers assign different priorities to the five domains?</p>' +
-          '<p class="odis-question">Can K-means archetypes preserve the fine-grained patterns needed to design different policy responses?</p>' +
+          '<p class="odis-question">What differences between communities become visible when we compare all five domains together?</p>' +
         '</div>' +
       '</div>' +
       '<div data-panel="viz" hidden>' +
@@ -771,10 +801,10 @@ button.slot.is-front{ --sc:1.35; }
       '<div class="tabs" role="tablist">' +
         '<button role="tab" aria-selected="true" data-tab="motivation">Motivation</button>' +
         '<button role="tab" aria-selected="false" data-tab="viz">Visualization</button>' +
-        '<button role="tab" aria-selected="false" data-tab="code">Partial Code</button>' +
+        '<button role="tab" aria-selected="false" data-tab="code">Code Excerpts</button>' +
       '</div>' +
       '<div data-panel="motivation">' +
-        '<p class="lead">Forecasting when reported hate-crime incidents may surge can help city agencies and community organizations respond faster, plan resources and design more timely interventions. Using NYPD records from 2019–2023, this project tested whether daily incident counts in 2024 could be predicted while also examining how reports targeting Asian, Black and Jewish communities shifted around major societal events. The goal was to turn historical patterns into actionable evidence without treating a forecast as certainty.</p>' +
+        '<p class="lead">How well can past NYPD records predict daily counts of reported hate crimes? Lasso had lower average error on the 2024 test set, though it underestimated sharp spikes.</p>' +
       '</div>' +
       '<div data-panel="viz" hidden>' +
         '<figure class="hate-viz-hero"><div class="hate-viz-frame"><img data-hate-animation src="projects/hate-crimes/figures/bias-trends-animated.gif" alt="Animated monthly trends in reported Anti-Asian, Anti-Black and Anti-Jewish hate crimes in New York City from 2019 to 2024"></div><button class="hate-replay" type="button" data-replay-hate aria-label="Replay the animated trend visualization">&#8635; Replay animation</button><figcaption>The animated timeline reveals when each bias-motive series changes, rather than compressing six years into one average. It is reproduced directly from the project report.</figcaption></figure>' +
@@ -805,26 +835,42 @@ button.slot.is-front{ --sc:1.35; }
   function stressModelsProjHTML(p){
     return '<div class="fbody stress-case">' +
       '<p class="eyebrow">' + p.tag + '</p><div class="ph">' + p.name + '</div><p class="psub">' + p.sub + '</p>' +
-      '<span class="project-badge">Ongoing · preliminary model comparison complete</span>' +
       '<div class="tabs" role="tablist">' +
         '<button role="tab" aria-selected="true" data-tab="motivation">Motivation</button>' +
+        '<button role="tab" aria-selected="false" data-tab="findings">Findings</button>' +
         '<button role="tab" aria-selected="false" data-tab="viz">Visualization</button>' +
-        '<button role="tab" aria-selected="false" data-tab="code">Partial Code</button>' +
+        '<button role="tab" aria-selected="false" data-tab="code">Code Excerpts</button>' +
       '</div>' +
       '<div data-panel="motivation">' +
-        '<p>Automated emotion and distress detection is increasingly used in online support and mental-health applications. However, overall accuracy and F1 scores can hide systematic differences in how models recognize different expressions of distress. Stress may be conveyed through physical symptoms, emotional numbness, or positive framing, without explicitly negative language.</p>' +
-        '<p>Our project examines whether these patterns recur in Dreaddit, an independent, human-annotated stress dataset. We compare VADER with fine-tuned XLNet and MentalBERT classifiers and analyze missed stress cases to assess whether these patterns persist across models.</p>' +
+        '<p>Stress can come through in physical symptoms, emotional numbness, or the way someone downplays a difficult experience. We wanted to know which of these patterns appeared in the texts that stress classifiers missed.</p>' +
+        '<p>We compared two VADER thresholds with fine-tuned XLNet and MentalBERT on 715 Dreaddit test segments. We then examined the 169 stress-labeled segments missed by at least one configuration, using four independent human ratings on the 18 shared misses and GPT-assisted labels for the remaining 151.</p>' +
+        '<p>The three patterns covered 53 of the 169 misses (31.4%). In an exploratory review, most of the remaining segments conveyed stress through the situation they described.</p>' +
+      '</div>' +
+      '<div data-panel="findings" hidden>' +
+        '<h3>Three patterns recurred in Dreaddit</h3>' +
+        '<p>Somatic expression (SOM), affective blunting (ABL), and discourse masking (DIS) together accounted for 53 of 169 unique misses (31.4%). The remaining 116 (68.6%) were classified as Other.</p>' +
+        '<h3>The mix of misses varied by configuration</h3>' +
+        '<p>SOM made up 17.6% and 18.9% of misses at the two VADER thresholds and did not appear among XLNet or MentalBERT misses. Estimating miss rates by category would also require coding correctly detected stress segments.</p>' +
+        '<h3>Coding disagreements centered on discourse masking</h3>' +
+        '<p>Four human raters agreed unanimously on 9 of 18 shared misses (Fleiss’ κ = 0.431), and every disagreement involved the boundary between DIS and Other. GPT matched the human aggregate on 15 of 18 shared misses (Cohen’s κ = 0.633).</p>' +
+        '<h3>What fell under Other</h3>' +
+        '<p>In an exploratory review, 87 of 116 Other segments (75%) conveyed stress through a situation or context. This suggests that situational expression is worth testing as a category in future studies.</p>' +
       '</div>' +
       '<div data-panel="viz" hidden>' +
-        '<figure class="stress-slide"><img src="projects/stress-models/figures/model-performance.png" alt="Model performance comparison for VADER, XLNet and MentalBERT" loading="lazy"><figcaption>VADER serves as the baseline at thresholds of −0.5 and −0.05. Its F1 score improves from 0.67 to 0.71, but remains about 10 points below the fine-tuned transformers; MentalBERT achieves the highest recall at approximately 88%.</figcaption></figure>' +
+        '<figure class="stress-slide"><img src="projects/stress-models/figures/taxonomy-overall.png" alt="169 unique misses: 26 SOM, 5 ABL, 22 DIS, and 116 Other, grouped by label source" loading="lazy"><figcaption>The three language patterns covered 53 of 169 unique missed segments (31.4%). The bars distinguish the 18 human-aggregated labels from the 151 GPT-assisted labels.</figcaption></figure>' +
+        '<figure class="stress-slide"><img src="projects/stress-models/figures/taxonomy-by-model.png" alt="Language category composition among false negatives for each of the four configurations" loading="lazy"><figcaption>Somatic expression accounted for 17.6% and 18.9% of the two VADER configurations’ misses. Neither transformer had a SOM-labeled miss in this sample.</figcaption></figure>' +
+        '<figure class="stress-slide"><img src="projects/stress-models/figures/other-exploration.jpg" alt="Exploratory coding of Other: 87 situational segments and 29 residual segments" loading="lazy"><figcaption>Three quarters of the Other segments conveyed stress through a situation or context. This exploratory split has yet to be independently recoded.</figcaption></figure>' +
+        '<figure class="stress-slide"><img src="projects/stress-models/figures/model-performance.png" alt="Model performance comparison for VADER, XLNet and MentalBERT" loading="lazy"><figcaption>VADER’s F1 rose from 0.67 to 0.71 at the less restrictive threshold. Both fine-tuned transformers reached 0.81, and MentalBERT had the highest recall (0.88).</figcaption></figure>' +
         '<figure class="stress-slide"><img src="projects/stress-models/figures/error-types.png" alt="False-negative and false-positive counts across four model configurations" loading="lazy"><figcaption>False negatives fall from 148 under VADER at −0.5 to 46 under MentalBERT, while false positives range from 69 to 104. MentalBERT misses the fewest stress-labeled posts, though it produces more false positives than XLNet.</figcaption></figure>' +
       '</div>' +
       '<div data-panel="code" hidden>' +
-        '<p>Selected excerpts from the current workflow, condensed and renamed for readability.</p>' +
-        '<div class="odis-code-block"><h3>Keep the strongest XLNet checkpoint</h3><p>The classifier is selected by validation F1 rather than the final training epoch, then evaluated once on the held-out test set.</p>' +
-          '<pre class="odis-code"><code>best_f1 = <span class="num">0</span>&#10;best_state = None&#10;&#10;<span class="kw">for</span> epoch <span class="kw">in</span> range(<span class="num">3</span>):&#10;    <span class="fn">train_one_epoch</span>(model, train_loader, optimizer, scheduler)&#10;    labels, predictions = <span class="fn">evaluate</span>(model, validation_loader)&#10;    validation_f1 = f1_score(labels, predictions)&#10;&#10;    <span class="kw">if</span> validation_f1 &gt; best_f1:&#10;        best_f1 = validation_f1&#10;        best_state = deepcopy(model.state_dict())&#10;&#10;model.load_state_dict(best_state)</code></pre></div>' +
-        '<div class="odis-code-block"><h3>Find recurring shared misses</h3><p>Model outputs are aligned by post ID so the qualitative review can begin with stress-labeled examples missed by every configuration.</p>' +
-          '<pre class="odis-code"><code>prediction_columns = [&#10;    <span class="str">"prediction_0.5"</span>, <span class="str">"prediction_0.05"</span>,&#10;    <span class="str">"pred_xlnet"</span>, <span class="str">"pred_mentalbert"</span>&#10;]&#10;&#10;shared_misses = results.loc[&#10;    results[<span class="str">"label"</span>].eq(<span class="num">1</span>)&#10;    &amp; results[prediction_columns].eq(<span class="num">0</span>).all(axis=<span class="num">1</span>)&#10;]&#10;&#10;assert len(shared_misses) == <span class="num">18</span></code></pre></div>' +
+        '<p>Selected notebook excerpts, condensed for readability.</p>' +
+        '<div class="odis-code-block"><h3>Score the VADER baseline</h3><p>VADER produces one compound sentiment score per segment. Two cutoffs convert that score into stress predictions for the comparison.</p>' +
+          '<pre class="odis-code"><code>df["vader_score"] = df["text"].fillna("").apply(&#10;    lambda text: analyzer.polarity_scores(str(text))["compound"]&#10;)&#10;df["vader_pred_0.5"] = df["vader_score"].le(-0.5).astype(int)&#10;df["vader_pred_0.05"] = df["vader_score"].le(-0.05).astype(int)</code></pre></div>' +
+        '<div class="odis-code-block"><h3>Select and run the XLNet checkpoint</h3><p>During fine-tuning, the notebook keeps the weights with the best validation F1. The restored checkpoint then produces test predictions keyed by segment ID.</p>' +
+          '<pre class="odis-code"><code># Inside the fine-tuning loop, after validation&#10;if f1 &gt; best_f1:&#10;    best_f1 = f1&#10;    best_state = {&#10;        name: weight.detach().cpu().clone()&#10;        for name, weight in model.state_dict().items()&#10;    }&#10;&#10;# After fine-tuning&#10;model.load_state_dict(best_state)&#10;model.eval()&#10;test_preds = []&#10;with torch.no_grad():&#10;    for batch in test_loader:&#10;        outputs = model(&#10;            input_ids=batch["input_ids"].to(device),&#10;            attention_mask=batch["attention_mask"].to(device),&#10;        )&#10;        test_preds.extend(outputs.logits.argmax(dim=1).cpu().numpy())&#10;&#10;preds_df = pd.DataFrame({"id": test_df["id"], "prediction": test_preds})&#10;preds_df.to_csv("preds_xlnet.csv", index=False)</code></pre></div>' +
+        '<div class="odis-code-block"><h3>Identify and label false negatives</h3><p>The final notebook aligns saved predictions by segment ID, flags missed stress labels, and uses the human aggregate for the shared misses.</p>' +
+          '<pre class="odis-code"><code>assert test.index.equals(predictions.index)&#10;assert test.label.equals(predictions.label)&#10;&#10;flags = predictions[prediction_columns].eq(0)&#10;flags = flags.mul(test.label.eq(1), axis=0).astype(bool)&#10;unique_ids = flags.index[flags.any(axis=1)]&#10;shared_ids = flags.index[flags.all(axis=1)]&#10;&#10;categories = gpt.loc[unique_ids].copy()&#10;categories.loc[shared_ids] = aggregate&#10;assert (len(unique_ids), len(shared_ids)) == (169, 18)</code></pre></div>' +
       '</div>' +
     '</div>';
   }
